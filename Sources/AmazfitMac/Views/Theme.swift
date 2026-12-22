@@ -20,7 +20,9 @@ enum AppTheme {
         case .activity: return steps
         case .health: return spo2
         case .heartRate: return heart
+        case .workouts: return .mint
         case .controls: return .orange
+        case .weather: return .cyan
         case .telemetry: return .purple
         case .deviceInfo: return .gray
         case .gattExplorer: return .indigo

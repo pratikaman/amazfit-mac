@@ -362,6 +362,25 @@ final class BluetoothManager: NSObject, ObservableObject {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in self?.requestAlarms() }
     }
 
+    // MARK: - Weather Location Push (Endpoint 0x000E)
+
+    func pushWeatherLocationToWatch(_ location: WeatherLocation) {
+        guard zeppAuthState == .authenticated, encryptedEndpoints[0x000E] != nil else {
+            store.log("Weather", "Connect & authenticate watch first to push weather.", isError: true)
+            return
+        }
+        let ts = UInt32(Date().timeIntervalSince1970)
+        let key = String(format: "%.4f,%.4f,xiaomi_accu:%u", location.latitude, location.longitude, ts)
+        var payload = Data([0x09, 0x02, 0x00, 0x00, 0x00])
+        if let d = key.data(using: .utf8) { payload.append(d) }
+        payload.append(0x00)
+        if let d = location.name.data(using: .utf8) { payload.append(d) }
+        payload.append(0x00)
+        sendZepp(endpoint: 0x000E, payload: payload, encrypt: encryptedEndpoints[0x000E] ?? false)
+        healthStore.setSavedWeatherLocation(location)
+        store.log("Weather", "Pushed weather location '\(location.displayName)' to watch (0x000E).")
+    }
+
     // MARK: - Non-Destructive Health Sync Queue (ACK 0x09 = Keep Data on Watch!)
 
     func syncAllHealthData(daysBack: Int = 7) {
@@ -532,7 +551,14 @@ final class BluetoothManager: NSObject, ObservableObject {
         case .sportsSummaries:
             let rec = WorkoutSummaryRecord(timestamp: start, rawByteCount: bytes.count, rawHexPreview: bytes.prefix(24).hexString)
             healthStore.mergeWorkouts([rec])
-            store.log("Health", "Workouts: received \(bytes.count) bytes.")
+            store.log("Health", "Workouts: received \(bytes.count) bytes summary — queuing GPS/details fetch.")
+            if !fetchQueue.contains(.sportsDetails) {
+                fetchQueue.insert(.sportsDetails, at: 0)
+            }
+        case .sportsDetails:
+            let track = WorkoutGPXParser.parseDetails(bytes)
+            healthStore.attachWorkoutTrack(track, timestamp: start)
+            store.log("Health", "Workout details: \(track.points.count) pts, \(track.gpsPointCount) GPS pts, \(track.laps.count) lap(s).")
         }
     }
 
@@ -657,6 +683,11 @@ final class BluetoothManager: NSObject, ObservableObject {
                 store.log("Alarms", "Synced \(alarms.count) alarm(s) from watch.")
             } else if b[0] == 0x0F {
                 requestAlarms()
+            }
+
+        case 0x000E: // Weather ACK
+            if b.count >= 2 && b[0] == 0x0A {
+                store.log("Weather", "Watch acknowledged weather location (status \(b[1])).")
             }
 
         case 0x0047: // Time ACK

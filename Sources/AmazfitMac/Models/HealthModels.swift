@@ -11,9 +11,13 @@ struct ZeppEndpointInfo: Identifiable, Codable, Equatable {
     var name: String {
         switch endpoint {
         case 0x0000: return "Services Directory"
+        case 0x000E: return "Weather Location"
+        case 0x000F: return "Alarms"
         case 0x0016: return "Steps & Realtime Steps"
         case 0x001A: return "Find Device / Vibrate"
         case 0x001D: return "Heart Rate & Sleep Events"
+        case 0x001E: return "Notifications & Calls"
+        case 0x0026: return "Music Control"
         case 0x0029: return "Detailed Battery"
         case 0x0043: return "Device Info"
         case 0x0047: return "Time & DST"
@@ -118,6 +122,7 @@ struct WorkoutSummaryRecord: Identifiable, Codable, Equatable {
     let timestamp: Date
     let rawByteCount: Int
     let rawHexPreview: String
+    var parsedTrack: ParsedWorkoutTrack?
 }
 
 struct WatchAlarm: Identifiable, Codable, Equatable {
@@ -153,6 +158,7 @@ enum FetchDataKind: UInt8, CaseIterable, Identifiable {
     case sleepSession = 0x48
     case hrv = 0x49
     case sportsSummaries = 0x05
+    case sportsDetails = 0x06
 
     var id: UInt8 { rawValue }
 
@@ -166,6 +172,7 @@ enum FetchDataKind: UInt8, CaseIterable, Identifiable {
         case .sleepSession: return "Sleep Sessions"
         case .hrv: return "HRV"
         case .sportsSummaries: return "Workouts"
+        case .sportsDetails: return "Workout GPS & Details"
         }
     }
 }
@@ -183,6 +190,7 @@ struct HealthArchive: Codable {
     var sleepSessions: [SleepSessionRecord] = []
     var workouts: [WorkoutSummaryRecord] = []
     var alarms: [WatchAlarm] = []
+    var savedWeatherLocation: WeatherLocation?
     var lastHealthSyncAt: Date?
     var lastSyncTimestamps: [String: Date] = [:]
 }

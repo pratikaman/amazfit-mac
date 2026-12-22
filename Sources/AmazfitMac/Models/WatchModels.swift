@@ -15,7 +15,9 @@ enum SidebarTab: String, CaseIterable, Identifiable {
     case activity = "Activity & Sleep"
     case health = "Health Metrics"
     case heartRate = "Heart Rate"
+    case workouts = "Workouts & GPX"
     case controls = "Controls & Alarms"
+    case weather = "Weather"
     case telemetry = "Signals & Logs"
     case deviceInfo = "Device Info"
     case gattExplorer = "GATT Explorer"
@@ -29,7 +31,9 @@ enum SidebarTab: String, CaseIterable, Identifiable {
         case .activity: return "figure.walk"
         case .health: return "lungs.fill"
         case .heartRate: return "heart.fill"
+        case .workouts: return "figure.run"
         case .controls: return "slider.horizontal.3"
+        case .weather: return "cloud.sun.fill"
         case .telemetry: return "chart.xyaxis.line"
         case .deviceInfo: return "applewatch"
         case .gattExplorer: return "antenna.radiowaves.left.and.right"
@@ -39,8 +43,8 @@ enum SidebarTab: String, CaseIterable, Identifiable {
 
     var section: String {
         switch self {
-        case .overview, .activity, .health, .heartRate: return "Track"
-        case .controls: return "Watch"
+        case .overview, .activity, .health, .heartRate, .workouts: return "Track"
+        case .controls, .weather: return "Watch"
         case .telemetry, .deviceInfo, .gattExplorer, .authSetup: return "System"
         }
     }
@@ -51,7 +55,9 @@ enum SidebarTab: String, CaseIterable, Identifiable {
         case .activity: return "green"
         case .health: return "cyan"
         case .heartRate: return "red"
+        case .workouts: return "mint"
         case .controls: return "orange"
+        case .weather: return "cyan"
         case .telemetry: return "purple"
         case .deviceInfo: return "gray"
         case .gattExplorer: return "indigo"

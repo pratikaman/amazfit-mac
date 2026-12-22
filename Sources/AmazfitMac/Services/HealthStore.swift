@@ -194,6 +194,21 @@ final class HealthStore: ObservableObject {
         scheduleSave()
     }
 
+    func attachWorkoutTrack(_ track: ParsedWorkoutTrack, timestamp: Date) {
+        if let idx = archive.workouts.indices.last {
+            archive.workouts[idx].parsedTrack = track
+        } else {
+            archive.workouts.append(WorkoutSummaryRecord(timestamp: timestamp, rawByteCount: 0, rawHexPreview: "", parsedTrack: track))
+        }
+        archive.lastHealthSyncAt = Date()
+        scheduleSave()
+    }
+
+    func setSavedWeatherLocation(_ loc: WeatherLocation) {
+        archive.savedWeatherLocation = loc
+        scheduleSave()
+    }
+
     func lastSyncDate(for kind: FetchDataKind) -> Date? {
         archive.lastSyncTimestamps[String(kind.rawValue)]
     }

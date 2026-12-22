@@ -30,7 +30,8 @@ Tested live on **Amazfit GTR 4 New** (Firmware `2.0.1.1`).
 - **Stress** (`0x13`)
 - **PAI Score** (`0x0D`) with Low / Moderate / High breakdown
 - **HRV** (`0x49`) & **Sleep Sessions** (`0x48`) when supported by watch firmware
-- **Workouts** (`0x05`) raw summary archive
+- **Workouts & GPX Export** (`0x05` summary + `0x06` ASN.1 BER TLV details): GPS route preview with MapKit, HR/lap breakdown, and **GPX 1.1** export (with elevation & HR extensions)
+- **Weather & Watch Location Push** (`0x000E`): free city search & live weather preview via Open-Meteo, plus pushing the location straight to your watch
 - **Detailed Battery** (`0x0029`) including charging state
 - **Watch Alarms Manager** (`0x000F`): read, toggle, create, and delete alarms
 - **Find My Watch** (`0x001A`) ring/vibrate toggle & **Time Sync** (`0x0047` / `2A2B`)

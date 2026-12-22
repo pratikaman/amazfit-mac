@@ -6,8 +6,8 @@ struct RootView: View {
     @EnvironmentObject private var healthStore: HealthStore
     @State private var selectedTab: SidebarTab = .overview
 
-    private let trackTabs: [SidebarTab] = [.overview, .activity, .health, .heartRate]
-    private let watchTabs: [SidebarTab] = [.controls]
+    private let trackTabs: [SidebarTab] = [.overview, .activity, .health, .heartRate, .workouts]
+    private let watchTabs: [SidebarTab] = [.controls, .weather]
     private let systemTabs: [SidebarTab] = [.telemetry, .deviceInfo, .gattExplorer, .authSetup]
 
     var body: some View {
@@ -42,7 +42,9 @@ struct RootView: View {
                 case .activity: ActivitySleepView()
                 case .health: HealthMetricsView()
                 case .heartRate: HeartRateView()
+                case .workouts: WorkoutsView()
                 case .controls: ControlsView()
+                case .weather: WeatherView()
                 case .telemetry: TelemetryView()
                 case .deviceInfo: DeviceInfoView()
                 case .gattExplorer: GATTExplorerView()

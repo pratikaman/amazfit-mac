@@ -23,6 +23,9 @@ rm -rf "$APP_DIR"
 mkdir -p "$MACOS_DIR" "$RESOURCES_DIR"
 cp "$BIN_PATH" "$MACOS_DIR/AmazfitMac"
 cp "$PROJECT_DIR/Info.plist" "$CONTENTS_DIR/Info.plist"
+if [[ -f "$PROJECT_DIR/Resources/AppIcon.icns" ]]; then
+    cp "$PROJECT_DIR/Resources/AppIcon.icns" "$RESOURCES_DIR/AppIcon.icns"
+fi
 chmod +x "$MACOS_DIR/AmazfitMac"
 
 # Ad-hoc sign so macOS grants stable Bluetooth permission to the bundle

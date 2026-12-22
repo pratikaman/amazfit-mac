@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="Resources/AppIcon-1024.png" width="128" height="128" alt="Amazfit for Mac Icon" />
+</p>
+
 # Amazfit for Mac
 
 A native **SwiftUI macOS app** for connecting directly to **Amazfit / Zepp OS** smartwatches over Bluetooth Low Energy — with no official Mac app required.

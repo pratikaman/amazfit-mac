@@ -1,0 +1,28 @@
+# Swift / macOS build artifacts
+.build/
+.swiftpm/
+DerivedData/
+AmazfitMac.app/
+*.xcuserdata
+*.xcworkspace
+
+# Secrets, keys & local watch data
+auth_key
+auth_key.*
+*.key
+*.pem
+.env
+.env.*
+telemetry.json
+health_data.json
+*.csv
+
+# Local helper clones & Python virtualenvs
+tools/huami-token/
+.venv/
+__pycache__/
+*.pyc
+
+# macOS clutter
+.DS_Store
+._*
